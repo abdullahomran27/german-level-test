@@ -79,7 +79,11 @@ footer span{display:block;font-size:20px;line-height:1.4;font-weight:600}
 footer a{display:inline-block;padding:8px 8px 8px 0;color:#ffcc00;text-underline-offset:3px}
 footer a:focus-visible{outline-color:#ffcc00}
 footer{display:flex;gap:20px;align-items:center}footer img{flex:none;border-radius:50%;border:3px solid #ffcc00}footer nav{display:flex;flex-wrap:wrap;column-gap:20px}
-@media(max-width:700px){footer{align-items:flex-start}footer img{width:84px;height:84px}}
+/* on the start page the signature stands first, so it is seen without scrolling */
+body:has(#home:not([hidden]))>footer{order:-1}
+footer>div{display:grid;gap:4px}
+@media(max-width:700px){footer{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;padding-bottom:10px}footer img{width:64px;height:64px}footer>div{display:contents}footer nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,max-content);column-gap:18px}.home{grid-template-rows:190px auto}}
+@media(max-width:345px){footer nav{grid-template-columns:auto}}
 fieldset [data-play]{font-weight:600;min-width:84px}fieldset .said{width:100%}
 </style></head><body>
 <main id="home" class="home"><div>
@@ -111,7 +115,7 @@ fieldset [data-play]{font-weight:600;min-width:84px}fieldset .said{width:100%}
 </div></main>
 <main id="part" class="res" hidden></main>
 <main id="res" class="res" hidden></main>
-<footer><img src="abdullah-omran.jpg" alt="Abdullah Omran" width="112" height="112"><div>Created by<span>Abdullah Omran</span><nav aria-label="Contact"><a href="https://wa.me/201095702018" target="_blank" rel="noopener">WhatsApp: +20 109 570 2018</a><a href="https://www.tiktok.com/@der.bavarian" target="_blank" rel="noopener">TikTok: @der.bavarian</a><a href="https://www.facebook.com/share/14xkCggtGdn/" target="_blank" rel="noopener">Facebook: personal profile</a><a href="https://www.facebook.com/share/1TEibncZNU" target="_blank" rel="noopener">Facebook: business page</a></nav></div></footer>
+<footer><img src="abdullah-omran.jpg" alt="Abdullah Omran" width="112" height="112"><div><p>Created by<span>Abdullah Omran</span></p><nav aria-label="Contact"><a href="https://wa.me/201095702018" target="_blank" rel="noopener">WhatsApp: +20 109 570 2018</a><a href="https://www.tiktok.com/@der.bavarian" target="_blank" rel="noopener">TikTok: @der.bavarian</a><a href="https://www.facebook.com/share/14xkCggtGdn/" target="_blank" rel="noopener">Facebook: personal</a><a href="https://www.facebook.com/share/1TEibncZNU" target="_blank" rel="noopener">Facebook: business</a></nav></div></footer>
 <script>
 {
 const L=['A1','A2','B1','B2','C1'],P=['Grammatik','Lesen','Hören','Sprechen'],KEY='german-level-test-100';
