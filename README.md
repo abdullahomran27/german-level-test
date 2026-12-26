@@ -13,7 +13,7 @@ The site is one page, `index.html`, plus the recordings in `real/`. Open it thro
 
 ## One test per browser
 
-A finished or started test is remembered in the browser, so it can be taken once. When `MAIL` is set (see below), each email address can also start the test only once, on any device. The address is not verified, so a second address still gets a second test.
+A finished or started test is remembered in the browser, so it can be taken once. When `MAIL` is set (see below), each email address can also start the test only once, on any device. The email is optional. The address is not verified, so a second address still gets a second test.
 
 ## Results by email
 
