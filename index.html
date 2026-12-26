@@ -94,7 +94,7 @@ fieldset [data-play]{font-weight:600;min-width:84px}fieldset .said{width:100%}
 <h1>How good is your German?</h1>
 <p id="intro">Four parts, 100 points. At the end you see your points and your level, from A1 to C1.</p>
 <ul class="parts"><li><b>Grammatik</b><span>40 questions</span><span>25 points</span></li><li><b>Lesen</b><span>5 texts</span><span>25 points</span></li><li><b>Hören</b><span>25 recordings</span><span>25 points</span></li><li><b>Sprechen</b><span>5 speaking tasks</span><span id="sp">25 points</span></li></ul>
-<div class="who" id="who"><label>Your name (optional)<input id="nm" autocomplete="name" maxlength="40"></label><label>Your email (optional)<input id="em" type="email" autocomplete="email" maxlength="100" inputmode="email"></label><small id="ei"></small></div>
+<div class="who" id="who"><label>Your name<input id="nm" autocomplete="name" maxlength="40" required></label><label>Your email<input id="em" type="email" required autocomplete="email" maxlength="100" inputmode="email"></label><small id="ei"></small></div>
 <p id="gate" role="status" hidden></p>
 <div class="row"><button class="go" id="start">Start the test</button><button id="resume" hidden>Continue my test</button></div>
 <small>You see right away if an answer is correct, so your first choice counts. No time limit, and you can stop and continue later. <span id="mk">Claude marks the speaking part.</span> This is an estimate, not an official certificate.</small>
@@ -388,10 +388,15 @@ function mailer(total,name){const b=$('mail'),m=$('ms'),at=S,level=L.includes(na
     b.textContent='Send again';b.hidden=!['error','limit'].includes(w)};
   b.onclick=go;go()}
 if(!PRACTICE)$('who').remove();
-if(PRACTICE){$('ei').textContent=MAIL?'If you give your email, your result is sent to it at the end, through the Google account of Abdullah Omran.':'At the end you can email the result to yourself.';
+if(PRACTICE){$('ei').textContent=MAIL?'Each email address can take the test once. Your result is sent to it at the end, through the Google account of Abdullah Omran.':'You can take the test once. At the end you can email the result to yourself.';
 isPrivate().then(x=>{if(x){blocked=true;if(S.view==='home')show()}});$('intro').textContent='Three parts with 75 points, plus speaking practice. At the end you see your points and your level, from A1 to C1.';$('sp').textContent='Practice';$('mk').textContent='The speaking part is practice and gets no points.'}
-$('start').onclick=()=>{const w={};
-  if(PRACTICE){if(blocked||load())return show();const e=$('em');e.value=e.value.trim();if(!e.reportValidity())return;w.name=$('nm').value.trim();w.email=e.value}
+$('start').onclick=async()=>{const w={};
+  if(PRACTICE){if(blocked||load())return show();const e=$('em'),n=$('nm'),b=$('start'),g=$('gate');e.value=e.value.trim();n.value=n.value.trim();if(!n.reportValidity()||!e.reportValidity())return;w.name=n.value;w.email=e.value;
+    if(MAIL){b.disabled=true;g.hidden=false;g.textContent='One moment…';let x;
+      // if the script does not answer, let the person in rather than lock everyone out
+      try{x=await(await fetch(MAIL,{method:'POST',body:JSON.stringify({start:true,email:e.value}),signal:AbortSignal.timeout(12000)})).json()}catch{}
+      b.disabled=false;g.hidden=true;
+      if(x?.why==='used'||x?.why==='bad'){g.hidden=false;g.textContent=x.why==='used'?'This email address has already been used for the test. Each address can take it once.':'This email address does not work. Please check it.';return}}}
   S={...fresh(),...w};save();show();scrollTo(0,0)};
 $('resume').onclick=()=>{S=load();show()};
 $('quit').onclick=()=>{save();S={v:2,view:'home'};show()};

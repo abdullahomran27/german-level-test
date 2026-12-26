@@ -13,11 +13,11 @@ The site is one page, `index.html`, plus the recordings in `real/`. Open it thro
 
 ## One test per browser
 
-A finished or started test is remembered in the browser, so it can be taken once. Clearing the browser data or using another browser gets around this, and Chrome does not let a page see a private window.
+A finished or started test is remembered in the browser, so it can be taken once. When `MAIL` is set (see below), each email address can also start the test only once, on any device. The address is not verified, so a second address still gets a second test.
 
 ## Results by email
 
-`email/Code.gs` is a Google Apps Script that sends the result to the address the person typed. After deploying it as a web app, put its address in `MAIL` in `index.html`. While `MAIL` is empty, the result page opens the person's own email app.
+`email/Code.gs` is a Google Apps Script that lets each address start once and sends the result to it. After deploying it as a web app, put its address in `MAIL` in `index.html`. While `MAIL` is empty, the result page opens the person's own email app.
 
 ## Credits
 

@@ -1,4 +1,5 @@
-// Sends each person their German level test result by email, from the Google account that owns this script.
+// Lets each email address take the German level test once, and sends the result to that address
+// from the Google account that owns this script.
 // Set-up: paste into a new project on script.google.com, run "setup" once, then
 // Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone.
 const SITE = 'https://abdullahomran27.github.io/german-level-test/';
@@ -19,15 +20,21 @@ function doPost(e) {
     const name = String(d.name || '').replace(/[^\p{L}\p{M} '’-]/gu, '').trim().slice(0, 40);
     const points = [d.g, d.r, d.h];
     if (email.length > 100 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/.test(email)) return reply_(why);
-    if (!points.every(n => Number.isInteger(n) && n >= 0 && n <= 25) || !LEVELS.includes(d.level)) return reply_(why);
+    if (!d.start && (!points.every(n => Number.isInteger(n) && n >= 0 && n <= 25) || !LEVELS.includes(d.level))) return reply_(why);
     lock.waitLock(10000);
-    // one email per address; only a short fingerprint is stored, never the address
+    // only a short fingerprint is stored, never the address: 1 = test started, 2 = result sent
     const used = PropertiesService.getScriptProperties();
-    const key = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email)).slice(0, 16);
-    if (used.getProperty(key)) return reply_('used');
+    const key = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, same_(email))).slice(0, 16);
+    const state = used.getProperty(key);
+    if (d.start) {
+      if (state) return reply_('used');
+      used.setProperty(key, '1');
+      return reply_('');
+    }
+    if (state === '2') return reply_('used');
     if (MailApp.getRemainingDailyQuota() < 1) return reply_('limit');
     send_(email, name, points, d.level);
-    used.setProperty(key, '1');
+    used.setProperty(key, '2');
     return reply_('');
   } catch (err) {
     console.error(err);
@@ -35,6 +42,12 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// a.b+x@gmail.com and ab@gmail.com are the same inbox
+function same_(email) {
+  const [box, host] = email.split('@');
+  return /^(gmail|googlemail)\.com$/.test(host) ? box.split('+')[0].replace(/\./g, '') + '@gmail.com' : email;
 }
 
 function send_(to, name, p, level) {
