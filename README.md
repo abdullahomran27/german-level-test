@@ -11,6 +11,14 @@ The result is an estimate, not an official certificate.
 
 The site is one page, `index.html`, plus the recordings in `real/`. Open it through a web server, or publish it with GitHub Pages from the `main` branch.
 
+## One test per browser
+
+A finished or started test is remembered in the browser, so it can be taken once. Clearing the browser data or using another browser gets around this, and Chrome does not let a page see a private window.
+
+## Results by email
+
+`email/Code.gs` is a Google Apps Script that sends the result to the address the person typed. After deploying it as a web app, put its address in `MAIL` in `index.html`. While `MAIL` is empty, the result page opens the person's own email app.
+
 ## Credits
 
 The voice in Hören is Thorsten Müller, from the [Thorsten-Voice dataset 2021.02](https://doi.org/10.5281/zenodo.5525342) (CC0).

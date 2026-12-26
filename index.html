@@ -31,6 +31,10 @@ button.txt{border-color:transparent;padding-inline:8px;text-decoration:underline
 .home button:not(.go){color:#16181a;border-color:#16181a}
 .home label{display:grid;gap:6px;font-weight:600}
 .home small{font-size:15px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:14px}.who small{grid-column:1/-1}
+.who input{font:17px Barlow,system-ui,sans-serif;min-height:48px;width:100%;padding:8px 12px;border:2px solid #16181a;border-radius:8px;background:#fff;color:#16181a;color-scheme:light}
+#gate{font-weight:600;border-left:4px solid #16181a;padding-left:12px}
+@media(max-width:480px){.who{grid-template-columns:1fr}}
 /* test */
 .wrap{max-width:760px;margin:auto;padding:24px 16px 56px;display:grid;gap:24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -90,6 +94,8 @@ fieldset [data-play]{font-weight:600;min-width:84px}fieldset .said{width:100%}
 <h1>How good is your German?</h1>
 <p id="intro">Four parts, 100 points. At the end you see your points and your level, from A1 to C1.</p>
 <ul class="parts"><li><b>Grammatik</b><span>40 questions</span><span>25 points</span></li><li><b>Lesen</b><span>5 texts</span><span>25 points</span></li><li><b>Hören</b><span>25 recordings</span><span>25 points</span></li><li><b>Sprechen</b><span>5 speaking tasks</span><span id="sp">25 points</span></li></ul>
+<div class="who" id="who"><label>Your name (optional)<input id="nm" autocomplete="name" maxlength="40"></label><label>Your email (optional)<input id="em" type="email" autocomplete="email" maxlength="100" inputmode="email"></label><small id="ei"></small></div>
+<p id="gate" role="status" hidden></p>
 <div class="row"><button class="go" id="start">Start the test</button><button id="resume" hidden>Continue my test</button></div>
 <small>You see right away if an answer is correct, so your first choice counts. No time limit, and you can stop and continue later. <span id="mk">Claude marks the speaking part.</span> This is an estimate, not an official certificate.</small>
 </div>
@@ -219,6 +225,16 @@ const STEPS=[...Array(40).keys()].map(n=>[0,Math.floor(n/8),n%8]).concat([1,2,3]
 const FIRST=[0,40,45,50],ENDS=[39,44,49],LAST=54;
 // Outside claude.ai nothing can mark speech, so Sprechen is practice and the test is out of 75
 const PRACTICE=!window.claude?.use;
+// Address of the Google Apps Script in email/Code.gs. While it is empty, the result page opens the person's own email app instead.
+const MAIL='';
+// Works in Safari and Firefox at best. Chrome looks the same in private and normal windows, so there it cannot be seen.
+const isPrivate=async()=>{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);
+  if(location.protocol==='file:')return false;
+  if(/; wv\)|musical_ly|BytedanceWebview|FBAN|FBAV|Instagram/i.test(ua)||(ios&&!/Safari\//.test(ua)))return false; // browsers inside other apps
+  try{await navigator.storage?.getDirectory?.()}catch(e){return e.name==='SecurityError'||/unknown transient reason|security error/i.test(e.message)}
+  return false};
+let blocked=false;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const gap=s=>esc(s).replace('___','<span aria-label="blank">_____</span>');
 const fresh=()=>({v:2,hv:2,view:'test',n:0,g:Array(40).fill(null),r:Array(25).fill(null),h:Array(25).fill(null),s:Array(5).fill(''),mic:Array(5).fill(false),marks:null});
@@ -246,9 +262,14 @@ async function say(l,k){
   who=k;au.src=`real/${L[l].toLowerCase()}-${+k+1}.mp3`;
   try{await au.play()}catch(e){if(e?.name!=='AbortError'&&m.isConnected){who=null;marks();m.textContent='The recording did not play. Check your connection and try again, or use “No sound? Show the texts”.'}}
 }
+// one test per browser: a started test can only be continued, a finished one can only be read
+function gate(o){if(!PRACTICE)return;const has=!!o&&o.view!=='home',done=o?.view==='res';
+  $('start').hidden=$('who').hidden=blocked||has;if(blocked)$('resume').hidden=true;$('resume').classList.toggle('go',has);
+  $('gate').hidden=!blocked&&!has;
+  $('gate').textContent=blocked?'This test does not open in a private window. Please open this page in a normal browser window.':done?'You have already taken this test on this device. It can be taken once.':'You have already started. You can take this test once, so continue where you stopped.'}
 function show(){
   hush();for(const v of['home','test','part','res'])$(v).hidden=S.view!==v;
-  if(S.view==='home'){const o=load();$('resume').hidden=!o||o.view==='home';$('resume').textContent=o?.view==='res'?'See my last result':'Continue my test'}
+  if(S.view==='home'){const o=load();$('resume').hidden=!o||o.view==='home';$('resume').textContent=o?.view==='res'?'See my last result':'Continue my test';gate(o)}
   if(S.view==='test')step();
   if(S.view==='part')partResult();
   if(S.view==='res')result();
@@ -348,16 +369,30 @@ function result(){
   const name=top<0?'Pre-A1':L[top];
   $('res').innerHTML=`<div class="rt"><div><div class="sign"><div>${total} / ${max}<small>Punkte</small></div><div>${name}<small>Deutsch</small></div></div>
   <div class="t"><h1>${top<0?'You are just starting out':`Your German is around ${name}`}</h1><p>${CAN[top+1]}</p>${sp?'':PRACTICE?'<p>Sprechen is practice and is not in your points.</p>':`<p><b>Sprechen is not marked yet, so this is out of 75.</b> ${esc(S.why||'')}</p>`}
-  <div class="row">${sp||PRACTICE?'':'<button class="go" id="remark">Mark my speaking</button>'}<button ${sp||PRACTICE?'class="go"':''} id="again">Take it again</button><button id="copy">Copy result</button></div><p id="cm" role="status"></p></div></div></div>
+  <div class="row">${sp||PRACTICE?'':'<button class="go" id="remark">Mark my speaking</button>'}${PRACTICE?'<button class="go" id="mail" hidden>Email my result</button>':`<button ${sp?'class="go"':''} id="again">Take it again</button>`}<button id="copy">Copy result</button></div><p id="cm" role="status"></p><p id="ms" role="status"></p></div></div></div>
   <div class="body"><div class="two"><section><h2>Points by part</h2>${P.map((n,p)=>p===3&&!sp?`<div class="m"><span>${n}</span><span class="soft">${PRACTICE?'Practice':'Not marked'}</span></div>`:meter(n,part(p),25)).join('')}</section><section><h2>Result by level</h2>${L.map((n,l)=>{const v=Math.round(lvl(l)/per*100);return`<div class="m"><span>${n}</span><i style="--w:${v}%"></i><span>${v}%</span></div>`}).join('')}<p class="soft">Your level is the highest one you reach with at least 60% there and at every level below it.</p></section></div>
   ${[3,0,1,2].map(detail).join('')}
   <p class="soft">The reading texts are invented for this test. The voice in Hören is Thorsten Müller, from the free <a href="https://doi.org/10.5281/zenodo.5525342" target="_blank" rel="noopener" style="color:inherit">Thorsten-Voice recordings</a> (CC0). The result is an estimate. For a visa, university or job you need a recognised exam, such as Goethe-Zertifikat, telc or TestDaF.</p></div>`;
-  $('again').onclick=()=>{S={v:2,view:'home'};show();scrollTo(0,0)};
+  if(PRACTICE)mailer(total,name);else $('again').onclick=()=>{S={v:2,view:'home'};show();scrollTo(0,0)};
   if(!sp&&!PRACTICE)$('remark').onclick=e=>finish(e.target,$('cm'));
   $('copy').onclick=async()=>{const t=`German level test: ${total}/${max} points, level ${name}. `+P.map((n,p)=>p===3&&!sp?`${n} not marked`:`${n} ${part(p)}/25`).join(', ');try{await navigator.clipboard.writeText(t);$('cm').textContent='Copied.'}catch{$('cm').textContent=t}};
 }
-if(PRACTICE){$('intro').textContent='Three parts with 75 points, plus speaking practice. At the end you see your points and your level, from A1 to C1.';$('sp').textContent='Practice';$('mk').textContent='The speaking part is practice and gets no points.'}
-$('start').onclick=()=>{S=fresh();save();show();scrollTo(0,0)};
+function mailer(total,name){const b=$('mail'),m=$('ms'),at=S,level=L.includes(name)?name:'below A1';
+  if(!MAIL){b.hidden=false;b.onclick=()=>{location.href='mailto:'+encodeURIComponent(S.email||'').replace(/%40/g,'@')+'?subject='+encodeURIComponent(`My German test result: ${level} (${total}/75)`)+'&body='+encodeURIComponent(`${S.name?S.name+'\n':''}Level: ${level}\nPoints: ${total} of 75\n\n`+P.slice(0,3).map((n,p)=>`${n}: ${part(p)}/25`).join('\n')+'\n\n'+location.origin+location.pathname);m.textContent='Your email app opens with your result. Press Send there.'};return}
+  if(!S.email)return;
+  if(S.mailed){m.textContent=`Your result was sent to ${S.email}. Look in your spam folder too.`;return}
+  const go=async()=>{b.hidden=true;m.textContent='Sending your result…';let w='error';
+    try{const x=await(await fetch(MAIL,{method:'POST',body:JSON.stringify({name:at.name,email:at.email,g:part(0),r:part(1),h:part(2),level}),signal:AbortSignal.timeout(25000)})).json();w=x.ok?'':x.why}catch{}
+    if(S!==at)return;if(!w){S.mailed=true;save()}
+    m.textContent={'':`Your result was sent to ${at.email}. Look in your spam folder too.`,used:'A result was already sent to this email address.',limit:'No more emails can be sent today. Please try again tomorrow.',bad:'This email address does not work.'}[w]??'The email could not be sent. Check your internet and try again.';
+    b.textContent='Send again';b.hidden=!['error','limit'].includes(w)};
+  b.onclick=go;go()}
+if(!PRACTICE)$('who').remove();
+if(PRACTICE){$('ei').textContent=MAIL?'If you give your email, your result is sent to it at the end, through the Google account of Abdullah Omran.':'At the end you can email the result to yourself.';
+isPrivate().then(x=>{if(x){blocked=true;if(S.view==='home')show()}});$('intro').textContent='Three parts with 75 points, plus speaking practice. At the end you see your points and your level, from A1 to C1.';$('sp').textContent='Practice';$('mk').textContent='The speaking part is practice and gets no points.'}
+$('start').onclick=()=>{const w={};
+  if(PRACTICE){if(blocked||load())return show();const e=$('em');e.value=e.value.trim();if(!e.reportValidity())return;w.name=$('nm').value.trim();w.email=e.value}
+  S={...fresh(),...w};save();show();scrollTo(0,0)};
 $('resume').onclick=()=>{S=load();show()};
 $('quit').onclick=()=>{save();S={v:2,view:'home'};show()};
 $('back').onclick=()=>{S.n--;save();show()};
