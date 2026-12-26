@@ -2,7 +2,7 @@
 
 A free website that estimates a learner's German level from A1 to C1, by Abdullah Omran.
 
-- **Grammatik**: 25 questions, 25 points
+- **Grammatik**: 40 questions, 25 points
 - **Lesen**: 5 texts, 25 points
 - **Hören**: 25 recordings, 25 points
 - **Sprechen**: 5 speaking tasks for practice, without points

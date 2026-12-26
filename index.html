@@ -85,7 +85,7 @@ fieldset [data-play]{font-weight:600;min-width:84px}fieldset .said{width:100%}
 <main id="home" class="home"><div>
 <h1>How good is your German?</h1>
 <p id="intro">Four parts, 100 points. At the end you see your points and your level, from A1 to C1.</p>
-<ul class="parts"><li><b>Grammatik</b><span>25 questions</span><span>25 points</span></li><li><b>Lesen</b><span>5 texts</span><span>25 points</span></li><li><b>Hören</b><span>25 recordings</span><span>25 points</span></li><li><b>Sprechen</b><span>5 speaking tasks</span><span id="sp">25 points</span></li></ul>
+<ul class="parts"><li><b>Grammatik</b><span>40 questions</span><span>25 points</span></li><li><b>Lesen</b><span>5 texts</span><span>25 points</span></li><li><b>Hören</b><span>25 recordings</span><span>25 points</span></li><li><b>Sprechen</b><span>5 speaking tasks</span><span id="sp">25 points</span></li></ul>
 <div class="row"><button class="go" id="start">Start the test</button><button id="resume" hidden>Continue my test</button></div>
 <small>You see right away if an answer is correct, so your first choice counts. No time limit, and you can stop and continue later. <span id="mk">Claude marks the speaking part.</span> This is an estimate, not an official certificate.</small>
 </div>
@@ -122,31 +122,46 @@ const GR=[
 ['___ du heute Zeit?',['Hast','Hat','Habt','Haben'],'“haben” is irregular: ich habe, du hast, er hat.'],
 ['Ich möchte ___ Kaffee, bitte.',['einen','ein','eine','einer'],'Der Kaffee is masculine and is the object here, so “ein” becomes “einen”.'],
 ['Morgen ___ nach Berlin.',['fahren wir','wir fahren','fahrt wir','wir fahrt'],'The verb stays in second position. After “morgen”, the subject follows the verb.'],
-['Das ist Anna. ___ Bruder heißt Paul.',['Ihr','Sein','Ihre','Seine'],'Anna is female, so “ihr”. Bruder is masculine, so it has no ending.']],
+['Das ist Anna. ___ Bruder heißt Paul.',['Ihr','Sein','Ihre','Seine'],'Anna is female, so “ihr”. Bruder is masculine, so it has no ending.'],
+["Ich wasche ___ jeden Morgen.", ["mich", "mir", "sich", "dich"], "Reflexive verb: sich waschen. The pronoun matches the subject: ich … mich."],
+["Kannst du bitte ein Foto ___?", ["machen", "tun", "geben", "spielen"], "Verb with noun: ein Foto machen, to take a photo."],
+["Das ist ___ Hund, das ist eine Katze.", ["kein", "nicht", "keine", "nein"], "A noun with “ein” is made negative with “kein”: ein Hund, kein Hund."]],
 [
 ['Gestern ___ wir ins Kino gegangen.',['sind','haben','werden','hatten'],'Verbs of movement such as “gehen” form the perfect tense with “sein”.'],
 ['Ich bleibe zu Hause, ___ ich krank bin.',['weil','denn','deshalb','aber'],'“weil” sends the verb to the end. “denn” would need: denn ich bin krank.'],
 ['Das Buch liegt auf ___ Tisch.',['dem','den','der','das'],'“Wo?” (a location) takes the dative: der Tisch becomes auf dem Tisch.'],
 ['Mein Bruder ist ___ als ich.',['älter','alt','am ältesten','mehr alt'],'Comparisons use -er plus “als”, here with an umlaut: alt, älter.'],
-['Kannst du ___ bitte das Salz geben?',['mir','mich','ich','mein'],'geben: the person who receives something is in the dative, so “mir”.']],
+['Kannst du ___ bitte das Salz geben?',['mir','mich','ich','mein'],'geben: the person who receives something is in the dative, so “mir”.'],
+["Wir freuen ___ auf den Urlaub.", ["uns", "euch", "sich", "wir"], "Reflexive verb: sich freuen auf. The pronoun for “wir” is “uns”."],
+["Darf ich Ihnen eine Frage ___?", ["stellen", "machen", "sagen", "nehmen"], "Verb with noun: eine Frage stellen, to ask a question."],
+["Der Zug ___ um acht Uhr in Köln an.", ["kommt", "ankommt", "kommen", "angekommen"], "ankommen is separable: the verb stands second and “an” goes to the end."]],
 [
 ['Wenn ich mehr Zeit ___, würde ich ein Instrument lernen.',['hätte','habe','hatte','wäre'],'An unreal condition needs Konjunktiv II: haben becomes hätte.'],
 ['Das ist der Kollege, ___ ich gestern geholfen habe.',['dem','den','der','dessen'],'“helfen” takes the dative, so the masculine relative pronoun is “dem”.'],
 ['Das Haus ___ 1920 gebaut.',['wurde','hat','würde','wollte'],'The past passive is wurde plus participle: wurde gebaut.'],
 ['Ich lerne Deutsch, ___ in Deutschland zu studieren.',['um','damit','für','weil'],'A purpose with the same subject: um … zu plus infinitive.'],
-['Er ___ gestern den ganzen Tag arbeiten.',['musste','muss','müsste','gemusst'],'“gestern” needs the past. The Präteritum of müssen is musste, without an umlaut.']],
+['Er ___ gestern den ganzen Tag arbeiten.',['musste','muss','müsste','gemusst'],'“gestern” needs the past. The Präteritum of müssen is musste, without an umlaut.'],
+["Ich habe ___ gestern die Hand verletzt.", ["mir", "mich", "sich", "dich"], "If a reflexive verb also has an object (die Hand), the pronoun is in the dative: mir."],
+["Der Lehrer hat mir einen guten Rat ___.", ["gegeben", "gemacht", "gesagt", "gestellt"], "Verb with noun: einen Rat geben, to give advice."],
+["Sie trägt heute einen ___ Mantel.", ["roten", "roter", "rote", "rotes"], "Der Mantel is masculine and is the object, so the adjective after “einen” ends in -en."]],
 [
 ['___ des starken Regens fand das Spiel statt.',['Trotz','Obwohl','Dennoch','Trotzdem'],'“trotz” is a preposition with the genitive. “obwohl” introduces a clause with a verb.'],
 ['Je länger ich darüber nachdenke, ___ unsicherer werde ich.',['desto','als','so','dann'],'The pair is je … desto (or umso).'],
 ['Er tut so, als ___ er nichts davon.',['wüsste','weiß','wusste','gewusst'],'“als” plus Konjunktiv II expresses an unreal comparison: as if he knew nothing.'],
 ['Die Rechnung ist bis Ende des Monats ___.',['zu bezahlen','bezahlen','zu bezahlt','bezahlend'],'sein + zu + infinitive means something must or can be done.'],
-['Nachdem sie das Studium abgeschlossen ___, zog sie nach Wien.',['hatte','hat','habe','war'],'“nachdem” with a main clause in the Präteritum needs the Plusquamperfekt: hatte abgeschlossen.']],
+['Nachdem sie das Studium abgeschlossen ___, zog sie nach Wien.',['hatte','hat','habe','war'],'“nachdem” with a main clause in the Präteritum needs the Plusquamperfekt: hatte abgeschlossen.'],
+["Er hat sich noch nicht ___ das neue Team gewöhnt.", ["an", "auf", "mit", "für"], "Reflexive verb with a fixed preposition: sich gewöhnen an plus accusative."],
+["Nach der Kritik hat die Firma endlich Maßnahmen ___.", ["ergriffen", "getan", "gestellt", "gegeben"], "Verb with noun: Maßnahmen ergreifen, to take measures."],
+["Ich erinnere mich nicht ___, wo ich das Auto geparkt habe.", ["daran", "darauf", "davon", "darüber"], "sich erinnern an: before a clause, “an” becomes “daran”."]],
 [
 ['Der Minister erklärte, er ___ von den Vorwürfen nichts gewusst.',['habe','sei','werde','würde'],'Formal reported speech uses Konjunktiv I: er habe gewusst.'],
 ['Die von der Regierung ___ Maßnahmen zeigen bereits Wirkung.',['beschlossenen','beschließenden','beschlossene','zu beschließenden'],'The measures were already decided, so past participle, with -en after “die” in the plural.'],
 ['___ er sich auch bemühte, es gelang ihm nicht.',['So sehr','Obwohl','Trotzdem','Je mehr'],'so sehr … auch means however much. The main clause keeps its normal word order.'],
 ['Hätte sie früher Bescheid gesagt, ___ wir ihr helfen können.',['hätten','wären','haben','würden'],'Past unreal condition with a modal verb: hätten … helfen können.'],
-['___ der angespannten Lage verzichtete man auf höhere Preise.',['Angesichts','Obgleich','Zumal','Sofern'],'“angesichts” is a preposition with the genitive. The others introduce a clause with a verb.']]];
+['___ der angespannten Lage verzichtete man auf höhere Preise.',['Angesichts','Obgleich','Zumal','Sofern'],'“angesichts” is a preposition with the genitive. The others introduce a clause with a verb.'],
+["Die Kosten ___ auf rund zwei Millionen Euro.", ["belaufen sich", "betragen sich", "befinden sich", "ergeben sich"], "Reflexive verb: sich belaufen auf, to amount to. “betragen” takes no “sich” and no “auf”."],
+["Das neue Gesetz tritt am 1. Januar in ___.", ["Kraft", "Gang", "Frage", "Gebrauch"], "Verb with noun: in Kraft treten, to come into force."],
+["Er wurde ___ Betrugs angeklagt.", ["des", "dem", "der", "den"], "“anklagen” takes the genitive for the crime: des Betrugs."]]];
 // [text, five statements with their answer: 0 richtig, 1 falsch, 2 not in the text]
 const TF=['Richtig','Falsch','Steht nicht im Text'],TH=['Richtig','Falsch','Wird nicht gesagt'];
 const READ=[
@@ -195,23 +210,28 @@ const SPEAK=[
 ['Sollte man Handys in der Schule verbieten?',['Sagen Sie Ihre Meinung und begründen Sie sie.','Nennen Sie einen Vorteil und einen Nachteil.','Geben Sie ein Beispiel.'],'about 1½ minutes'],
 ['Künstliche Intelligenz wird viele Berufe verändern. Erörtern Sie Chancen und Risiken.',['Stellen Sie beide Seiten dar.','Wägen Sie die Argumente gegeneinander ab.','Ziehen Sie ein Fazit.'],'about 2 minutes']];
 const CAN=['Start with an A1 course: greetings, numbers, the present tense and der, die, das.','You can introduce yourself, ask simple questions and understand short, clear messages.','You can manage routine situations such as shopping, appointments and travel, and talk about the past.','You can handle most everyday and travel situations, give reasons and tell a story.','You can follow complex texts, argue a point of view and talk to native speakers without much strain.','You can understand demanding texts, including implied meaning, and express yourself with precision.'];
-// 40 steps: 25 grammar questions, then five texts, five recordings and five speaking tasks
-const STEPS=[...Array(25).keys()].map(n=>[0,Math.floor(n/5),n%5]).concat([1,2,3].flatMap(p=>L.map((_,l)=>[p,l])));
-const FIRST=[0,25,30,35];
+// 55 steps: 40 grammar questions (8 a level, together worth 25 points), then five texts, five recordings and five speaking tasks
+const STEPS=[...Array(40).keys()].map(n=>[0,Math.floor(n/8),n%8]).concat([1,2,3].flatMap(p=>L.map((_,l)=>[p,l])));
+const FIRST=[0,40,45,50],ENDS=[39,44,49],LAST=54;
 // Outside claude.ai nothing can mark speech, so Sprechen is practice and the test is out of 75
 const PRACTICE=!window.claude?.use;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const gap=s=>esc(s).replace('___','<span aria-label="blank">_____</span>');
-const fresh=()=>({v:2,hv:2,view:'test',n:0,g:Array(25).fill(null),r:Array(25).fill(null),h:Array(25).fill(null),s:Array(5).fill(''),mic:Array(5).fill(false),marks:null});
+const fresh=()=>({v:2,hv:2,view:'test',n:0,g:Array(40).fill(null),r:Array(25).fill(null),h:Array(25).fill(null),s:Array(5).fill(''),mic:Array(5).fill(false),marks:null});
 let S={v:2,view:'home'},sample=null,ready=null,rec=null,busy=false,warned=false;
-const fit=o=>{if(o?.h&&o.hv!==2){const had=o.h.some(x=>x!=null);o.h=Array(25).fill(null);o.hv=2;if(had){o.view='test';o.n=30}}return o};
+const fit=o=>{if(o?.h&&o.hv!==2){const had=o.h.some(x=>x!=null);o.h=Array(25).fill(null);o.hv=2;if(had){o.view='test';o.n=30}}
+  // saved when Grammatik had 25 questions: keep those answers and make room for the new ones
+  if(o?.g?.length===25){const a=o.g,had=a.some(x=>x!=null);o.g=Array(40).fill(null);a.forEach((x,i)=>o.g[Math.floor(i/5)*8+i%5]=x);
+    if(had){o.view='test';o.n=o.g.indexOf(null)}else o.n=0}
+  return o};
 const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));return o?.v===2?fit(o):null}catch{return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 if(window.claude?.use){ready=claude.use('sample').then(x=>sample=x).catch(()=>{})}
 const order=(l,i)=>{let r=l*97+i*31+7;const a=[0,1,2,3];for(let k=3;k;k--){r=(r*1103515245+12345)%2147483648;const j=Math.floor(r/65536)%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
-const right=(p,l,i)=>p===0?S.g[l*5+i]===0:S[p===1?'r':'h'][l*5+i]===(p===1?READ:HEAR)[l][1][i][1];
-const pts=(p,l)=>p===3?(S.marks?S.marks[l].points:0):[0,1,2,3,4].filter(i=>right(p,l,i)).length;
-const part=p=>L.reduce((a,_,l)=>a+pts(p,l),0);
+const right=(p,l,i)=>p===0?S.g[l*8+i]===0:S[p===1?'r':'h'][l*5+i]===(p===1?READ:HEAR)[l][1][i][1];
+const hits=l=>GR[l].filter((_,i)=>right(0,l,i)).length;
+const pts=(p,l)=>p===0?hits(l)*5/8:p===3?(S.marks?S.marks[l].points:0):[0,1,2,3,4].filter(i=>right(p,l,i)).length;
+const part=p=>Math.round(L.reduce((a,_,l)=>a+pts(p,l),0));
 const hush=()=>{au.pause();who=null;if(rec){const r=rec;rec=null;try{r.stop()}catch{}}};
 const au=new Audio();let who=null;
 const marks=()=>{for(const b of document.querySelectorAll('[data-play]')){const on=who===b.dataset.play&&!au.paused;b.textContent=on?'Stop':'Play';b.setAttribute('aria-pressed',on)}};
@@ -231,13 +251,13 @@ function show(){
 }
 const missing=()=>[S.g,S.r,S.h].reduce((a,x)=>a+x.filter(y=>y==null).length,0)+(PRACTICE?[]:S.s).filter(x=>!x.trim()).length;
 function step(){
-  const [p,l,i]=STEPS[S.n],start=FIRST[p],len=p?5:25;
+  const [p,l,i]=STEPS[S.n],start=FIRST[p],len=p?5:40;
   $('lv').textContent=L[l];$('count').textContent=(p===0?'Question ':p===3?'Task ':p===2?'Set ':'Text ')+`${S.n-start+1} of ${len}`;
   $('tabs').innerHTML=P.map((n,k)=>`<button data-p="${k}" aria-current="${k===p}">${n}</button>`).join('');
   $('bar').style.setProperty('--w',(S.n-start+1)/len*100+'%');
   $('end').textContent='';warned=false;
   if(p===0){
-    const [q,o]=GR[l][i],a=S.g[l*5+i];
+    const [q,o]=GR[l][i],a=S.g[l*8+i];
     $('card').innerHTML=`<p class="q" id="qq" lang="de" tabindex="-1">${gap(q)}</p><div class="opts" role="radiogroup" aria-labelledby="qq" lang="de">${order(l,i).map((x,n)=>`<button role="radio" aria-checked="${a===x}" data-x="${x}"><b>${n+1}</b>${esc(o[x])}</button>`).join('')}</div>`;
   }else if(p<3){
     const [t,st]=(p===1?READ:HEAR)[l],A=S[p===1?'r':'h'];
@@ -256,7 +276,7 @@ function step(){
     if(SR)$('mic').onclick=()=>listen(SR,l,ta);
   }
   $('snd').hidden=p===3;for(const g of document.querySelectorAll('#card .opts,#card fieldset'))paint(g);
-  $('next').textContent=S.n===39?'Finish and see my points':[24,29,34].includes(S.n)?`See my ${P[p]} result`:'Next';$('back').disabled=!S.n;
+  $('next').textContent=S.n===LAST?'Finish and see my points':ENDS.includes(S.n)?`See my ${P[p]} result`:'Next';$('back').disabled=!S.n;
 }
 function listen(SR,l,ta){
   const b=$('mic'),m=$('msg');
@@ -297,8 +317,8 @@ async function finish(btn,out){
   if(S.view==='test'&&S.marks){S.view='part';S.part=3}else S.view='res';S.why=why;save();show();scrollTo(0,0);
 }
 function advance(){
-  if([24,29,34].includes(S.n)){S.part=STEPS[S.n][0];S.view='part';save();show();scrollTo(0,0);return}
-  if(S.n<39){S.n++;save();show();scrollTo(0,0);$('qq').focus({preventScroll:true});return}
+  if(ENDS.includes(S.n)){S.part=STEPS[S.n][0];S.view='part';save();show();scrollTo(0,0);return}
+  if(S.n<LAST){S.n++;save();show();scrollTo(0,0);$('qq').focus({preventScroll:true});return}
   const m=missing();
   if(m&&!warned){warned=true;$('end').textContent=`${m} ${m===1?'answer is':'answers are'} still empty and will get 0 points. Press the button again to finish anyway.`;return}
   finish($('next'),$('end'));
@@ -307,25 +327,25 @@ const meter=(n,a,b)=>`<div class="m"><span>${n}</span><i style="--w:${a/b*100}%"
 const row=(ok,l,q,body)=>`<details><summary><span class="${ok?'ok':'no'}">${ok?'Correct':'Wrong'}</span> · ${l} · <span lang="de">${gap(q)}</span></summary><div>${body}</div></details>`;
 const ans=(ok,y,c)=>(ok?'':`<p>Your answer: <span lang="de">${y==null?'none':esc(y)}</span></p>`)+`<p>Correct answer: <b lang="de">${esc(c)}</b></p>`;
 const tf=(T,A,O)=>T.map(([t,st],l)=>(t?`<p class="read" lang="de"><b>${L[l]}</b> ${esc(t)}</p>`:'')+st.map(([s,k,w],i)=>{const y=A[l*5+i];return row(y===k,L[l],s,(w?`<p>You heard: <span lang="de">${esc(w)}</span></p>`:'')+ans(y===k,O[y],O[k]))}).join('')).join('');
-const detail=p=>[()=>`<section><h2>Grammatik</h2>${GR.map((x,l)=>x.map(([q,o,e],i)=>{const y=S.g[l*5+i];return row(y===0,L[l],q,ans(y===0,o[y],o[0])+`<p class="soft">${esc(e)}</p>`)}).join('')).join('')}</section>`,()=>`<section class="tx"><h2>Lesen</h2>${tf(READ,S.r,TF)}</section>`,()=>`<section class="tx"><h2>Hören</h2>${tf(HEAR,S.h,TH)}</section>`,()=>`<section><h2>Sprechen</h2>${SPEAK.map(([q],l)=>{const m=S.marks?.[l];return`<details ${m?'open':''}><summary>${m?m.points+'/5 · ':''}${L[l]} · <span lang="de">${esc(q)}</span></summary><div>${S.s[l].trim()?`<p>You ${S.mic[l]?'said':'typed'}: <span lang="de">${esc(S.s[l])}</span></p>`:''}${m?`<p>${esc(m.tip)}</p>${m.better?`<p>Better: <b lang="de">${esc(m.better)}</b></p>`:''}`:''}</div></details>`}).join('')}<p class="soft">${PRACTICE?'Read your answers again, or show them to a teacher.':'Claude marks the words you used. It cannot hear your pronunciation.'}</p></section>`][p]();
+const detail=p=>[()=>`<section><h2>Grammatik</h2>${GR.map((x,l)=>x.map(([q,o,e],i)=>{const y=S.g[l*8+i];return row(y===0,L[l],q,ans(y===0,o[y],o[0])+`<p class="soft">${esc(e)}</p>`)}).join('')).join('')}</section>`,()=>`<section class="tx"><h2>Lesen</h2>${tf(READ,S.r,TF)}</section>`,()=>`<section class="tx"><h2>Hören</h2>${tf(HEAR,S.h,TH)}</section>`,()=>`<section><h2>Sprechen</h2>${SPEAK.map(([q],l)=>{const m=S.marks?.[l];return`<details ${m?'open':''}><summary>${m?m.points+'/5 · ':''}${L[l]} · <span lang="de">${esc(q)}</span></summary><div>${S.s[l].trim()?`<p>You ${S.mic[l]?'said':'typed'}: <span lang="de">${esc(S.s[l])}</span></p>`:''}${m?`<p>${esc(m.tip)}</p>${m.better?`<p>Better: <b lang="de">${esc(m.better)}</b></p>`:''}`:''}</div></details>`}).join('')}<p class="soft">${PRACTICE?'Read your answers again, or show them to a teacher.':'Claude marks the words you used. It cannot hear your pronunciation.'}</p></section>`][p]();
 const PCT=x=>x>=.9?'Excellent work.':x>=.6?'Well done, you passed this part.':x>=.3?'A good start. Look at the wrong answers below.':'This part needs more practice.';
 function partResult(){
   const p=S.part,n=part(p),empty=p===3?S.s.filter(x=>!x.trim()).length:S[['g','r','h'][p]].filter(x=>x==null).length;
   $('part').innerHTML=`<div class="rt"><div><div class="sign"><div>${P[p]}</div><div>${n}<small>von 25 Punkten</small></div></div>
-  <div class="t"><h1>Your ${P[p]} result</h1><p>${PCT(n/25)}</p>${empty?`<p>${empty} ${empty===1?'answer is':'answers are'} still empty.</p>`:''}
+  <div class="t"><h1>Your ${P[p]} result</h1><p>${p===0?`${L.reduce((a,_,l)=>a+hits(l),0)} of 40 answers are correct. `:''}${PCT(n/25)}</p>${empty?`<p>${empty} ${empty===1?'answer is':'answers are'} still empty.</p>`:''}
   <div class="row"><button class="go" id="on">${p===3?'See my total result':'Continue with '+P[p+1]}</button><button id="re">Back to the questions</button></div></div></div></div>
-  <div class="body"><section style="display:grid;gap:14px;max-width:620px"><h2>Points by level</h2>${L.map((x,l)=>meter(x,pts(p,l),5)).join('')}</section>${detail(p)}</div>`;
+  <div class="body"><section style="display:grid;gap:14px;max-width:620px"><h2>${p?'Points':'Correct answers'} by level</h2>${L.map((x,l)=>p?meter(x,pts(p,l),5):meter(x,hits(l),8)).join('')}</section>${detail(p)}</div>`;
   $('on').onclick=()=>{if(p===3)S.view='res';else{S.view='test';S.n=FIRST[p+1]}save();show();scrollTo(0,0)};
   $('re').onclick=()=>{S.view='test';S.n=FIRST[p];save();show();scrollTo(0,0)};
 }
 function result(){
   const sp=!!S.marks,use=sp?[0,1,2,3]:[0,1,2],total=use.reduce((a,p)=>a+part(p),0),max=use.length*25,per=use.length*5;
-  const lvl=l=>use.reduce((a,p)=>a+pts(p,l),0);let top=-1;while(top<4&&lvl(top+1)/per>=.6)top++;
+  const lvl=l=>use.reduce((a,p)=>a+pts(p,l),0);let top=-1;while(top<4&&lvl(top+1)/per>=.6-1e-9)top++;
   const name=top<0?'Pre-A1':L[top];
   $('res').innerHTML=`<div class="rt"><div><div class="sign"><div>${total} / ${max}<small>Punkte</small></div><div>${name}<small>Deutsch</small></div></div>
   <div class="t"><h1>${top<0?'You are just starting out':`Your German is around ${name}`}</h1><p>${CAN[top+1]}</p>${sp?'':PRACTICE?'<p>Sprechen is practice and is not in your points.</p>':`<p><b>Sprechen is not marked yet, so this is out of 75.</b> ${esc(S.why||'')}</p>`}
   <div class="row">${sp||PRACTICE?'':'<button class="go" id="remark">Mark my speaking</button>'}<button ${sp||PRACTICE?'class="go"':''} id="again">Take it again</button><button id="copy">Copy result</button></div><p id="cm" role="status"></p></div></div></div>
-  <div class="body"><div class="two"><section><h2>Points by part</h2>${P.map((n,p)=>p===3&&!sp?`<div class="m"><span>${n}</span><span class="soft">${PRACTICE?'Practice':'Not marked'}</span></div>`:meter(n,part(p),25)).join('')}</section><section><h2>Points by level</h2>${L.map((n,l)=>meter(n,lvl(l),per)).join('')}<p class="soft">Your level is the highest one you reach with at least 60% there and at every level below it.</p></section></div>
+  <div class="body"><div class="two"><section><h2>Points by part</h2>${P.map((n,p)=>p===3&&!sp?`<div class="m"><span>${n}</span><span class="soft">${PRACTICE?'Practice':'Not marked'}</span></div>`:meter(n,part(p),25)).join('')}</section><section><h2>Result by level</h2>${L.map((n,l)=>{const v=Math.round(lvl(l)/per*100);return`<div class="m"><span>${n}</span><i style="--w:${v}%"></i><span>${v}%</span></div>`}).join('')}<p class="soft">Your level is the highest one you reach with at least 60% there and at every level below it.</p></section></div>
   ${[3,0,1,2].map(detail).join('')}
   <p class="soft">The reading texts are invented for this test. The voice in Hören is Thorsten Müller, from the free <a href="https://doi.org/10.5281/zenodo.5525342" target="_blank" rel="noopener" style="color:inherit">Thorsten-Voice recordings</a> (CC0). The result is an estimate. For a visa, university or job you need a recognised exam, such as Goethe-Zertifikat, telc or TestDaF.</p></div>`;
   $('again').onclick=()=>{S={v:2,view:'home'};show();scrollTo(0,0)};
@@ -342,7 +362,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.n=FIRST[b.dat
 // Where a group of answers is stored, and which answer is correct
 function slot(g){
   const [p,l,i]=STEPS[S.n],k=p?+g.querySelector('[data-k]').dataset.k:i;
-  return{A:S[['g','r','h'][p]],at:l*5+k,key:p===0?0:(p===1?READ:HEAR)[l][1][k][1],why:p===0?GR[l][i][2]:''};
+  return{A:S[['g','r','h'][p]],at:p?l*5+k:l*8+i,key:p===0?0:(p===1?READ:HEAR)[l][1][k][1],why:p===0?GR[l][i][2]:''};
 }
 function paint(g){
   const {A,at,key,why}=slot(g),a=A[at];if(a==null)return;
@@ -369,7 +389,7 @@ function pick(b){
 const label=()=>{$('snd').textContent='Sound: '+(sound?'on':'off');$('snd').setAttribute('aria-pressed',sound)};label();
 $('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-sound',sound?'on':'off')}catch{}label();chime(true)};
 $('card').onclick=e=>{const b=e.target.closest('[data-x]');if(b)pick(b)};
-addEventListener('keydown',e=>{if(S.view==='test'&&S.n<25&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick(document.querySelectorAll('.opts button')[e.key-1])});
+addEventListener('keydown',e=>{if(S.view==='test'&&S.n<40&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick(document.querySelectorAll('.opts button')[e.key-1])});
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
 const boot=d=>{let m;try{m=sessionStorage.getItem(KEY+'-mic');sessionStorage.removeItem(KEY+'-mic')}catch{}
   if(d?.v===2)S=fit(d);else if(m)S=load()||S;show()};
