@@ -287,6 +287,13 @@ const FIRST=[0,40,45,50],ENDS=[39,44,49],LAST=54;
 const PRACTICE=!window.claude?.use;
 // Address of the Google Apps Script in email/Code.gs. While it is empty, the result page opens the person's own email app instead.
 const MAIL='';
+// GoatCounter code, the part before .goatcounter.com. While it is empty, nothing is counted.
+const COUNT='';
+// Counts opened, started and finished tests. Sends no name, email or answers. Own visits: open the site with #nocount once.
+const hit=(p,event)=>{try{if(location.hash==='#nocount')localStorage.setItem('nocount','1');
+  if(!COUNT||!PRACTICE||location.protocol!=='https:'||localStorage.getItem('nocount'))return;
+  const d={p,t:event?p:document.title,s:screen.width,b:navigator.webdriver?153:0,rnd:Math.random().toString(36).slice(2,7)};if(event)d.e='true';else d.r=document.referrer;
+  new Image().src=`https://${COUNT}.goatcounter.com/count?`+new URLSearchParams(d)}catch{}};
 // Works in Safari and Firefox at best. Chrome looks the same in private and normal windows, so there it cannot be seen.
 const isPrivate=async()=>{
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);
@@ -398,7 +405,7 @@ Answers: ${JSON.stringify(todo.map(l=>({level:L[l],question:SPEAK[l][0],points:S
     return{points:c(o.task,2)+c(o.grammar,2)+c(o.words,1),tip:String(o.tip||''),better:String(o.better||'')}});
 }
 async function finish(btn,out){
-  if(PRACTICE){hush();S.view='res';save();show();scrollTo(0,0);return}
+  if(PRACTICE){hush();hit('test-finished',true);S.view='res';save();show();scrollTo(0,0);return}
   if(busy)return;busy=true;btn.disabled=true;out.textContent='Marking your speaking answers. This can take up to a minute.';hush();
   let why='';const at=S;
   try{await mark()}catch(e){S.marks=null;why=e?.code==='not_granted'?'Marking needs your permission to ask Claude.':e?.code==='rate_limited'?'Too many requests. Wait a little, then mark again.':e?.code==='unavailable'?'Marking is not available in this view. Open the page on claude.ai while signed in.':'Marking did not work. Please try again.'}
@@ -452,7 +459,7 @@ function mailer(total,name){const b=$('mail'),m=$('ms'),at=S,level=L.includes(na
     b.textContent='Send again';b.hidden=!['error','limit'].includes(w)};
   b.onclick=go;go()}
 if(!PRACTICE)$('who').remove();
-if(PRACTICE){$('ei').textContent=MAIL?'You can take the test once. If you give your email, your result is sent to it at the end, through the Google account of Abdullah Omran.':'You can take the test once. At the end you can email the result to yourself.';
+if(PRACTICE){hit(location.pathname);if(COUNT)$('who').insertAdjacentHTML('beforeend','<small>Visits are counted without cookies, using GoatCounter.</small>');$('ei').textContent=MAIL?'You can take the test once. If you give your email, your result is sent to it at the end, through the Google account of Abdullah Omran.':'You can take the test once. At the end you can email the result to yourself.';
 isPrivate().then(x=>{if(x){blocked=true;if(S.view==='home')show()}});$('intro').textContent='Three parts with 75 points, plus speaking practice. At the end you see your points and your level, from A1 to C1.';$('sp').textContent='Practice';$('mk').textContent='The speaking part is practice and gets no points.'}
 $('start').onclick=async()=>{const w={};
   if(PRACTICE){if(blocked||load())return show();const e=$('em'),n=$('nm'),b=$('start'),g=$('gate');e.value=e.value.trim();n.value=n.value.trim();if(!n.reportValidity()||!e.reportValidity())return;w.name=n.value;w.email=e.value;
@@ -461,7 +468,7 @@ $('start').onclick=async()=>{const w={};
       try{x=await(await fetch(MAIL,{method:'POST',body:JSON.stringify({start:true,email:e.value}),signal:AbortSignal.timeout(12000)})).json()}catch{}
       b.disabled=false;g.hidden=true;
       if(x?.why==='used'||x?.why==='bad'){g.hidden=false;g.textContent=x.why==='used'?'This email address has already been used for the test. Each address can take it once.':'This email address does not work. Please check it.';return}}}
-  S={...fresh(),...w};save();show();scrollTo(0,0)};
+  S={...fresh(),...w};hit('test-started',true);save();show();scrollTo(0,0)};
 $('resume').onclick=()=>{S=load();show()};
 $('quit').onclick=()=>{save();S={v:2,view:'home'};show()};
 $('back').onclick=()=>{S.n--;save();show()};
